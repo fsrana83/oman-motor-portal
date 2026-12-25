@@ -290,10 +290,11 @@ tr.selected td { background: var(--brand-soft); }
 }
 .svg-stage svg { width: 100%; max-width: 560px; height: auto; }
 .damage-zone {
-  fill: #E6ECE9; stroke: #4C605E; stroke-width: 1.8; cursor: pointer; transition: fill 0.15s, stroke 0.15s;
+  fill: #EEF2F0; stroke: #4C605E; stroke-width: 1.8; cursor: pointer;
+  transition: fill 0.15s, stroke 0.15s, filter 0.15s, stroke-width 0.15s;
 }
-.damage-zone:hover { fill: #D3E0DC; stroke: var(--brand); }
-.damage-zone.zone-focused { stroke: var(--accent) !important; stroke-width: 3.4 !important; }
+.damage-zone:hover { filter: brightness(0.94); stroke: var(--brand); stroke-width: 2.5; }
+.damage-zone.zone-focused { stroke: var(--accent) !important; stroke-width: 3.4 !important; filter: drop-shadow(0 0 5px rgba(169, 111, 36, 0.45)); }
 .zone-label { font-size: 10px; fill: #243836; pointer-events: none; font-family: var(--font-en); font-weight: 600; text-anchor: middle; }
 
 /* ---------- CHECKLIST ---------- */
