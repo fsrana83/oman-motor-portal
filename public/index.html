@@ -18,7 +18,7 @@
     <div class="login-panel">
       <div class="login-brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="36" height="36"><rect width="36" height="36" rx="8" fill="#0B3D3B"/><path d="M8 22l3-8h14l3 8M11 22v4M25 22v4M12 18h12" stroke="#E5B974" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 36 36" width="36" height="36"><rect width="36" height="36" rx="8" fill="#0B1F3A"/><path d="M8 22l3-8h14l3 8M11 22v4M25 22v4M12 18h12" stroke="#E5B974" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div>
           <h1 class="login-title" data-i18n="loginTitle">OneTech Assured Motor Portal</h1>
@@ -57,38 +57,43 @@
   <div id="app-shell" class="app-shell hidden">
     <aside class="sidebar" aria-label="Primary Navigation">
       <div class="sidebar-brand">
-        <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#E5B974" fill-opacity="0.18"/><path d="M8 22l3-8h14l3 8M11 22v4M25 22v4M12 18h12" stroke="#E5B974" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="sidebar-brand-text">
-          <strong data-i18n="brandTitle">Oman Motor Portal</strong>
-          <small data-i18n="brandSub">FSA · Orange Card · AI</small>
+        <div class="sidebar-brand-left">
+          <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#E5B974" fill-opacity="0.18"/><path d="M8 22l3-8h14l3 8M11 22v4M25 22v4M12 18h12" stroke="#E5B974" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="sidebar-brand-text">
+            <strong data-i18n="brandTitle">Oman Motor Portal</strong>
+            <small data-i18n="brandSub">FSA · Orange Card · AI</small>
+          </div>
         </div>
+        <button type="button" class="btn-collapse-sidebar" id="btn-sidebar-toggle" title="Collapse / Expand Sidebar (Alt+B)" aria-label="Toggle sidebar" aria-expanded="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l-6 6 6 6"/></svg>
+        </button>
       </div>
 
       <nav class="nav-groups" id="sidebar-nav">
         <div class="nav-group-label" data-i18n="navCore">Operations</div>
-        <button class="nav-item active" data-view="overview"><span class="nav-label" data-i18n="navOverview">Command Overview</span></button>
-        <button class="nav-item" data-view="quote"><span class="nav-label" data-i18n="navQuote">New Quote &amp; Issue</span><kbd>Alt+N</kbd></button>
-        <button class="nav-item" data-view="policies"><span class="nav-label" data-i18n="navPolicies">Policies &amp; Orange Card</span><kbd>Alt+P</kbd></button>
-        <button class="nav-item" data-view="claims"><span class="nav-label" data-i18n="navClaims">Claims, FNOL &amp; Damage</span><kbd>Alt+C</kbd></button>
+        <button class="nav-item active" data-view="overview" title="Command Overview"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/><rect x="11" y="11" width="6" height="6" rx="1.2"/></svg><span class="nav-label" data-i18n="navOverview">Command Overview</span></span></button>
+        <button class="nav-item" data-view="quote" title="New Quote & Issue (Alt+N)"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 4v12M4 10h12" stroke-linecap="round"/></svg><span class="nav-label" data-i18n="navQuote">New Quote &amp; Issue</span></span><kbd>Alt+N</kbd></button>
+        <button class="nav-item" data-view="policies" title="Policies & Orange Card (Alt+P)"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h7l4 4v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M12 3v4h4M7 11h6M7 14h4" stroke-linecap="round"/></svg><span class="nav-label" data-i18n="navPolicies">Policies &amp; Orange Card</span></span><kbd>Alt+P</kbd></button>
+        <button class="nav-item" data-view="claims" title="Claims, FNOL & Damage (Alt+C)"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13l2-5h10l2 5M5 13v3M15 13v3M6 10h8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label" data-i18n="navClaims">Claims, FNOL &amp; Damage</span></span><kbd>Alt+C</kbd></button>
 
         <div class="nav-group-label" data-i18n="navCommercial">Channels &amp; Finance</div>
-        <button class="nav-item" data-view="brokers"><span class="nav-label" data-i18n="navBrokers">Broker &amp; Agent Portal</span></button>
-        <button class="nav-item" data-view="finance"><span class="nav-label" data-i18n="navFinance">Credit &amp; Receipt Control</span></button>
+        <button class="nav-item" data-view="brokers" title="Broker & Agent Portal"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="3"/><path d="M2 16c0-2.5 2.2-4 5-4s5 1.5 5 4M14 9a2.5 2.5 0 1 0 0-5M15 12.5c2 .4 3 1.6 3 3.5" stroke-linecap="round"/></svg><span class="nav-label" data-i18n="navBrokers">Broker &amp; Agent Portal</span></span></button>
+        <button class="nav-item" data-view="finance" title="Credit & Receipt Control"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M2.5 8.5h15M6 12.5h4" stroke-linecap="round"/></svg><span class="nav-label" data-i18n="navFinance">Credit &amp; Receipt Control</span></span></button>
 
         <div class="nav-group-label" data-i18n="navGov">AI &amp; Compliance</div>
-        <button class="nav-item" data-view="agents"><span class="nav-label" data-i18n="navAgents">AI Agents &amp; RAG</span></button>
-        <button class="nav-item" data-view="pdpl"><span class="nav-label" data-i18n="navPdpl">PDPL &amp; Audit Trail</span></button>
+        <button class="nav-item" data-view="agents" title="AI Agents & RAG"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v2M6 6h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="8" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/></svg><span class="nav-label" data-i18n="navAgents">AI Agents &amp; RAG</span></span></button>
+        <button class="nav-item" data-view="pdpl" title="PDPL & Audit Trail"><span class="nav-item-main"><svg class="nav-icon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5L4 5v4.8c0 3.7 2.5 6.8 6 7.7 3.5-.9 6-4 6-7.7V5l-6-2.5z"/><path d="M7.5 10.2l1.8 1.8 3.4-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label" data-i18n="navPdpl">PDPL &amp; Audit Trail</span></span></button>
       </nav>
 
       <div class="sidebar-footer">
         <div class="shortcut-strip">
           <span><kbd>Ctrl+K</kbd> Palette</span>
-          <span><kbd>Alt+L</kbd> EN/عربي</span>
+          <span><kbd>Alt+B</kbd> Sidebar</span>
         </div>
         <div class="user-chip" id="user-chip"></div>
         <div class="sidebar-actions">
-          <button type="button" class="btn btn-sidebar btn-sm" id="btn-switch-role" data-i18n="switchRole">Switch Role</button>
-          <button type="button" class="btn btn-sidebar btn-sm" id="btn-logout" data-i18n="logout">Sign Out</button>
+          <button type="button" class="btn btn-sidebar btn-sm" id="btn-switch-role" title="Switch Role" data-i18n="switchRole">Switch Role</button>
+          <button type="button" class="btn btn-sidebar btn-sm" id="btn-logout" title="Sign Out" data-i18n="logout">Sign Out</button>
         </div>
       </div>
     </aside>

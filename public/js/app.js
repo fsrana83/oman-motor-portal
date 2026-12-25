@@ -214,6 +214,7 @@ const PALETTE_CMDS = [
   { label: 'Open Credit & Receipt Control', run: () => ctx.navigate('finance') },
   { label: 'Open AI Agents & RAG Studio', run: () => ctx.navigate('agents') },
   { label: 'Open PDPL (RD 68/2026) & Audit Trail', run: () => ctx.navigate('pdpl') },
+  { label: 'Toggle Sidebar Collapse (Alt+B)', run: () => toggleSidebar() },
   { label: 'Toggle Language EN ↔ العربية RTL (Alt+L)', run: () => toggleLanguage() }
 ];
 
@@ -233,6 +234,15 @@ function renderPaletteItems(q) {
   const list = document.getElementById('palette-list');
   list.innerHTML = filtered.map((c, i) => `<button type="button" class="palette-item ${i === paletteIdx ? 'active' : ''}" data-i="${i}">${esc(c.label)}</button>`).join('');
   list.querySelectorAll('.palette-item').forEach((b) => b.addEventListener('click', () => { closePalette(); filtered[Number(b.dataset.i)].run(); }));
+}
+
+function toggleSidebar(forceVal) {
+  const shell = document.getElementById('app-shell');
+  const next = typeof forceVal === 'boolean' ? forceVal : !shell.classList.contains('sidebar-collapsed');
+  shell.classList.toggle('sidebar-collapsed', next);
+  localStorage.setItem('om_portal_sidebar_collapsed', next ? '1' : '0');
+  const btn = document.getElementById('btn-sidebar-toggle');
+  if (btn) btn.setAttribute('aria-expanded', next ? 'false' : 'true');
 }
 
 function toggleLanguage() {
@@ -275,6 +285,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
 });
 
 document.querySelectorAll('.nav-item').forEach((btn) => btn.addEventListener('click', () => ctx.navigate(btn.dataset.view)));
+document.getElementById('btn-sidebar-toggle').addEventListener('click', () => toggleSidebar());
 document.getElementById('btn-lang-toggle').addEventListener('click', toggleLanguage);
 document.getElementById('login-lang-toggle').addEventListener('click', toggleLanguage);
 document.getElementById('drawer-close').addEventListener('click', () => ctx.closeDrawer());
@@ -299,6 +310,7 @@ document.getElementById('btn-shortcuts-help').addEventListener('click', () => {
       <tr><td><kbd>Alt+N</kbd></td><td>New Quote &amp; Issuance</td></tr>
       <tr><td><kbd>Alt+P</kbd></td><td>Policies &amp; Orange Card</td></tr>
       <tr><td><kbd>Alt+C</kbd></td><td>Claims, FNOL &amp; Damage</td></tr>
+      <tr><td><kbd>Alt+B</kbd></td><td>Collapse / Expand Sidebar</td></tr>
       <tr><td><kbd>Alt+S</kbd></td><td>Save Quote Draft</td></tr>
       <tr><td><kbd>Alt+Enter</kbd></td><td>Bind / Submit Primary Action</td></tr>
       <tr><td><kbd>Alt+L</kbd></td><td>Toggle EN / العربية (RTL)</td></tr>
@@ -326,11 +338,13 @@ document.addEventListener('keydown', (e) => {
   if (e.altKey && e.key.toLowerCase() === 'n') { e.preventDefault(); ctx.navigate('quote'); }
   else if (e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); ctx.navigate('policies'); }
   else if (e.altKey && e.key.toLowerCase() === 'c') { e.preventDefault(); ctx.navigate('claims'); }
+  else if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); toggleSidebar(); }
   else if (e.altKey && e.key.toLowerCase() === 'l') { e.preventDefault(); toggleLanguage(); }
   else if (e.altKey && e.key.toLowerCase() === 's') { e.preventDefault(); document.getElementById('btn-save-quote')?.click(); }
   else if (e.altKey && e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-quick-issue')?.click(); }
 });
 
 applyLanguage(ctx.lang);
+if (localStorage.getItem('om_portal_sidebar_collapsed') === '1') toggleSidebar(true);
 if (ctx.token) bootstrapSession();
 else loadDemoPersonas();
