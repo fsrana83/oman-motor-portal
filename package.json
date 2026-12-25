@@ -1,0 +1,20 @@
+{
+  "name": "oman-motor-portal",
+  "version": "1.0.0",
+  "description": "Oman & GCC Unified Motor Vehicle Insurance Portal with Agentic AI, Broker Segregation, Credit/Receipt Controls, Keyboard-First RTL UX, and PDPL RD 68/2026 Compliance",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "dev": "node --no-warnings --watch server/index.js",
+    "test": "node --no-warnings tests/acceptance.test.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
